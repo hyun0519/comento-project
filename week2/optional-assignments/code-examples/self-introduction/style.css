@@ -1,0 +1,106 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial, sans-serif;
+    background:#f5f7fa;
+    color:#333;
+    line-height:1.6;
+}
+
+.container{
+    width:900px;
+    margin:40px auto;
+
+    display:flex;
+    flex-wrap:wrap;
+    gap:20px;
+}
+
+.card{
+    background:#fff;
+    border-radius:12px;
+    padding:24px;
+    box-shadow:0 4px 12px rgba(0,0,0,.08);
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-3px);
+    box-shadow:0 8px 20px rgba(0,0,0,.12);
+}
+
+.profile{
+    width:250px;
+    text-align:center;
+}
+
+.profile h1{
+    margin-bottom:8px;
+    color:#2c3e50;
+}
+
+.profile p{
+    color:#666;
+}
+
+.about{
+    flex:1;
+}
+
+.about p{
+    margin-top:12px;
+}
+
+.info,
+.goal{
+    width:100%;
+}
+
+h2{
+    margin-bottom:18px;
+    padding-bottom:8px;
+    border-bottom:2px solid #4b7bec;
+    color:#2c3e50;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:10px;
+}
+
+th,
+td{
+    border:1px solid #ddd;
+    padding:12px;
+    text-align:center;
+}
+
+th{
+    background:#4b7bec;
+    color:white;
+}
+
+tr:nth-child(even){
+    background:#f8f9fc;
+}
+
+ul{
+    margin-left:20px;
+}
+
+li{
+    margin:8px 0;
+}
+
+.footer{
+    width:100%;
+    text-align:center;
+    color:#666;
+    margin-top:10px;
+    padding:20px 0;
+}
