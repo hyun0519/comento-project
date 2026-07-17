@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>class vs id, selector 5가지</title>
+<style>
+  body { font-family: '맑은 고딕', sans-serif; margin: 20px; }
+  h3 { margin-top: 30px; margin-bottom: 4px; }
+
+  .highlight { background: yellow; }
+  #title { color: blue; }
+  .card p { color: gray; }
+  .btn:hover { background: black; color: white; }
+  input[type="text"] { border: 2px solid blue; }
+</style>
+</head>
+<body>
+
+<h1 id="title">class와 id 차이</h1>
+
+<table border="1" cellpadding="6">
+  <tr><th></th><th>class</th><th>id</th></tr>
+  <tr><td>기호</td><td>.이름</td><td>#이름</td></tr>
+  <tr><td>중복 사용</td><td>여러 요소에 가능</td><td>한 페이지에 하나만</td></tr>
+</table>
+
+<h2>selector 5가지</h2>
+
+<h3>1. 클래스 선택자 (.highlight)</h3>
+<p class="highlight">.highlight 클래스가 붙어서 노란 배경이 됨</p>
+
+<h3>2. 아이디 선택자 (#title)</h3>
+<p>id 선택자를 이용해 제목의 글자 색을 변경했다.</p>
+
+<h3>3. 자손 선택자 (.card p)</h3>
+<div class="card">
+  <p>.card 안에 있어서 회색 글씨</p>
+</div>
+<p>이건 card 밖이라 색이 그대로임</p>
+
+<h3>4. 가상 클래스 선택자 (.btn:hover)</h3>
+<button class="btn">마우스 올려보기</button>
+
+<h3>5. 속성 선택자 (input[type="text"])</h3>
+<input type="text" placeholder="여기 테두리 파란색">
+<input type="checkbox">
+
+</body>
+</html>

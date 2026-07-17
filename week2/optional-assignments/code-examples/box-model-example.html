@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>박스 모델</title>
+<style>
+  body { font-family: '맑은 고딕', sans-serif; margin: 20px; }
+  h2 { margin-top: 40px; }
+
+  /* 3-1) 박스 모델 개요 */
+  .outer { display: inline-block; background: #ffe08a; padding: 20px; }
+  /* outer의 노란 padding으로 margin 영역처럼 보이게 표현 (margin은 원래 투명이라 안보임) */
+  .box { width: 200px; height: 80px; padding: 20px; border: 5px solid #333; background: skyblue; }
+
+  /* 3-2) border */
+  .border-ex { display: inline-block; padding: 8px 16px; margin: 6px; }
+  .b1 { border: 3px solid black; }
+  .b2 { border: 3px dashed crimson; }
+  .b3 { border: 3px dotted green; }
+  .b4 { border: 3px solid black; border-radius: 12px; }
+
+  /* 3-3) margin */
+  .margin-ex { background: #eee; padding: 10px; }
+  .margin-ex div { background: skyblue; padding: 8px; }
+  .m1 { margin: 20px; }
+  .m2 { margin: 10px 40px; }
+  .m3 { margin: 0 auto; width: 200px; text-align: center; }
+</style>
+</head>
+<body>
+
+<h1>박스 모델</h1>
+
+<h2>3-1. 박스 모델 개요</h2>
+<p>요소는 안쪽부터 content - padding - border - margin 순서로 이루어져 있다.</p>
+<ul>
+  <li>Contents : 글자, 이미지 등 실제 내용이 들어가는 부분</li>
+  <li>Padding : content와 border 사이의 여백</li>
+  <li>Border : padding을 감싸는 테두리</li>
+  <li>Margin : border 바깥, 다른 요소와 떨어지는 간격 (투명해서 안 보임)</li>
+</ul>
+<p>margin은 원래 보이지 않는 영역이라 예제를 위해 노란색으로 구분했다. (원래는 안 보이는 영역이라 일부러 표시함).</p>
+<div class="outer">
+  <div class="box">content 200x80</div>
+</div>
+
+<h2>3-2. border</h2>
+<div class="border-ex b1">solid</div>
+<div class="border-ex b2">dashed</div>
+<div class="border-ex b3">dotted</div>
+<div class="border-ex b4">radius</div>
+<p>border는 border-width, border-style, border-color 순서로 한번에 쓸 수 있다.<br>border-radius를 추가하면 모서리가 둥글게 된다.</p>
+
+<h2>3-3. margin</h2>
+<div class="margin-ex">
+  <div class="m1">margin: 20px</div>
+  <div class="m2">margin: 10px 40px</div>
+  <div class="m3">margin: 0 auto (가운데 정렬)</div>
+</div>
+<p>margin 값을 하나만 쓰면 4방향 다 똑같이 적용되고, 두 개를 쓰면 위아래/좌우 순서로 적용된다.<br>margin: 0 auto는 가운데 정렬할 때 쓴다.</p>
+
+</body>
+</html>

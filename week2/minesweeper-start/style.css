@@ -1,0 +1,173 @@
+:root{
+    --gray:#c0c0c0;
+    --white:#ffffff;
+    --black:#000000;
+    --blue:#000080;
+    --red:#ff2b2b;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    background:#008080;
+    font-family:Tahoma,"Malgun Gothic",sans-serif;
+}
+
+.window{
+    width:340px;
+    background:var(--gray);
+    border-top:2px solid var(--white);
+    border-left:2px solid var(--white);
+    border-right:2px solid var(--black);
+    border-bottom:2px solid var(--black);
+    box-shadow:5px 5px 10px rgba(0,0,0,0.3);
+}
+
+.title-bar{
+    height:28px;
+    padding:0 6px;
+    background:linear-gradient(to right,var(--blue),#1084d0);
+    color:white;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-size:13px;
+    font-weight:bold;
+}
+
+.buttons{
+    display:flex;
+    gap:4px;
+}
+
+.buttons span{
+    width:18px;
+    height:18px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:var(--gray);
+    color:black;
+    border-top:1px solid white;
+    border-left:1px solid white;
+    border-right:1px solid black;
+    border-bottom:1px solid black;
+    font-size:11px;
+}
+
+.menu{
+    height:24px;
+    display:flex;
+    align-items:center;
+    gap:16px;
+    padding-left:8px;
+    font-size:12px;
+    border-bottom:1px solid gray;
+}
+
+.content{
+    padding:8px;
+}
+
+.difficulty{
+    display:flex;
+    gap:6px;
+    margin-bottom:8px;
+}
+
+.difficulty button{
+    flex:1;
+    padding:6px 0;
+    background:var(--gray);
+    border-top:2px solid white;
+    border-left:2px solid white;
+    border-right:2px solid black;
+    border-bottom:2px solid black;
+    font-size:12px;
+    cursor:default;
+}
+
+.difficulty .active{
+    border-top:2px solid black;
+    border-left:2px solid black;
+    border-right:2px solid white;
+    border-bottom:2px solid white;
+    font-weight:bold;
+}
+
+.status{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:6px;
+    margin-bottom:8px;
+    border-top:2px solid gray;
+    border-left:2px solid gray;
+    border-right:2px solid white;
+    border-bottom:2px solid white;
+}
+
+.lcd{
+    display:flex;
+    background:#2b0000;
+    padding:2px 4px;
+    border:2px inset #777;
+}
+
+.lcd span{
+    width:16px;
+    text-align:center;
+    color:var(--red);
+    font-family:"VT323",monospace;
+    font-size:30px;
+    line-height:1;
+}
+
+.face{
+    width:34px;
+    height:34px;
+    background:var(--gray);
+    border-top:2px solid white;
+    border-left:2px solid white;
+    border-right:2px solid black;
+    border-bottom:2px solid black;
+    font-size:18px;
+    cursor:default;
+}
+
+.board{
+    display:grid;
+    grid-template-columns:repeat(9,28px);
+    grid-template-rows:repeat(9,28px);
+    width:max-content;
+    border-top:3px solid gray;
+    border-left:3px solid gray;
+    border-right:3px solid white;
+    border-bottom:3px solid white;
+}
+
+.cell{
+    width:28px;
+    height:28px;
+    background:var(--gray);
+    border-top:2px solid white;
+    border-left:2px solid white;
+    border-right:2px solid black;
+    border-bottom:2px solid black;
+}
+
+.footer{
+    display:flex;
+    justify-content:space-between;
+    padding:5px 8px;
+    font-size:11px;
+    border-top:1px solid gray;
+}

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>HTML Layout 종류</title>
+<style>
+  body { font-family: '맑은 고딕', sans-serif; margin: 20px; }
+  h2 { margin-top: 40px; }
+  .box { background: steelblue; color: white; padding: 10px; margin: 4px; }
+
+  /* float */
+  .float-box { float: left; width: 30%; }
+  .float-wrap::after { content: ""; display: block; clear: both; }
+
+  /* flexbox */
+  .flex-wrap { display: flex; gap: 8px; }
+
+  /* grid */
+  .grid-wrap { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+
+  /* position */
+  .pos-wrap { position: relative; height: 120px; background: #eee; }
+  .pos-abs { position: absolute; bottom: 10px; right: 10px; }
+</style>
+</head>
+<body>
+
+<h1>HTML Layout 종류</h1>
+
+<h2>1. 기본 흐름</h2>
+<div class="box">box 1</div>
+<div class="box">box 2</div>
+<div class="box">box 3</div>
+<p>따로 배치 속성을 안 주면 div는 그냥 위에서부터 순서대로 쌓인다.</p>
+
+<h2>2. float</h2>
+<div class="float-wrap">
+  <div class="box float-box">float 1</div>
+  <div class="box float-box">float 2</div>
+  <div class="box float-box">float 3</div>
+</div>
+<p>float를 주면 요소들이 왼쪽부터 옆으로 나란히 배치된다.<br>float만 사용하면 부모 요소의 높이가 제대로 계산되지 않아 clear를 함께 사용한다.</p>
+
+<h2>3. flexbox</h2>
+<div class="flex-wrap">
+  <div class="box">flex 1</div>
+  <div class="box">flex 2</div>
+  <div class="box">flex 3</div>
+</div>
+<p>display: flex를 주면 자식 요소들이 가로로 정렬된다. 간격은 gap을 이용하면 된다.</p>
+
+<h2>4. grid</h2>
+<div class="grid-wrap">
+  <div class="box">grid 1</div>
+  <div class="box">grid 2</div>
+  <div class="box">grid 3</div>
+  <div class="box">grid 4</div>
+  <div class="box">grid 5</div>
+  <div class="box">grid 6</div>
+</div>
+<p>grid-template-columns로 열 개수를 정해주면 나머지는 자동으로 줄바꿈되면서 격자로 배치된다.</p>
+
+<h2>5. position</h2>
+<div class="pos-wrap">
+  <div class="box pos-abs">absolute</div>
+</div>
+<p>position: relative를 준 부모를 기준으로, absolute를 준 자식이 원하는 위치에 붙는다.</p>
+
+</body>
+</html>
