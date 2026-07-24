@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>스마트 시계 대시보드</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    <header class="app-header">
+      <h1 class="app-header__title">스마트 시계 대시보드</h1>
+      <!-- FR1: 배터리 100% 시작, 1초에 1% 감소 -->
+      <div class="battery-indicator" id="batteryIndicator" aria-live="polite">
+        <span class="battery-indicator__label">배터리</span>
+        <div class="battery-indicator__track">
+          <div class="battery-indicator__fill" id="batteryFill"></div>
+        </div>
+        <span class="battery-indicator__text" id="batteryText">100%</span>
+      </div>
+    </header>
+
+    <main class="app-main">
+      <!-- 실시간 한국 시계 및 알람 섹션 -->
+      <section class="card-widget clock-widget" aria-labelledby="clockTitle">
+        <h2 id="clockTitle" class="card-widget__title">한국 실시간 시계 & 알람</h2>
+        
+        <article class="clock-display" id="clockDisplayContainer">
+          <time class="clock-display__time" id="clockTime">00:00:00</time>
+          <span class="clock-display__date" id="clockDate">0000년 00월 00일 일요일</span>
+        </article>
+
+        <!-- FR3: 시/분/초 알람 추가 폼 (최대 3개) -->
+        <form class="alarm-form" id="alarmForm">
+          <label class="alarm-form__label">새 알람 추가 (시 / 분 / 초 설정, 최대 3개)</label>
+          <div class="alarm-form__inputs">
+            <input type="number" id="alarmHour" class="input-base" min="0" max="23" placeholder="시 (0-23)" required>
+            <input type="number" id="alarmMinute" class="input-base" min="0" max="59" placeholder="분 (0-59)" required>
+            <input type="number" id="alarmSecond" class="input-base" min="0" max="59" placeholder="초 (0-59)" required>
+            <button type="submit" class="btn btn--primary">추가</button>
+          </div>
+        </form>
+
+        <div class="alarm-container">
+          <h3 class="alarm-container__title">등록된 알람 현황 <span id="alarmCount">(0/3)</span></h3>
+          <ul class="alarm-list" id="alarmList"></ul>
+        </div>
+      </section>
+
+      <!-- FR4: 세계 시각 (추가 기능) -->
+      <section class="card-widget world-widget" aria-labelledby="worldTitle">
+        <h2 id="worldTitle" class="card-widget__title">세계 시각 (추가 기능)</h2>
+        <div class="world-clock">
+          <div class="world-clock__select-group">
+            <label for="worldCitySelect" class="world-clock__label">도시 선택</label>
+            <select id="worldCitySelect" class="input-base">
+              <option value="America/New_York" selected>뉴욕 (미국)</option>
+              <option value="Europe/London">런던 (영국)</option>
+              <option value="Europe/Paris">파리 (프랑스)</option>
+              <option value="America/Los_Angeles">로스앤젤레스 (미국)</option>
+              <option value="Australia/Sydney">시드니 (호주)</option>
+              <option value="Asia/Tokyo">도쿄 (일본)</option>
+              <option value="Asia/Shanghai">베이징 (중국)</option>
+            </select>
+          </div>
+
+          <article class="world-clock__display">
+            <span class="world-clock__city-name" id="worldCityName">뉴욕 (미국)</span>
+            <time class="world-clock__time" id="worldClockTime">00:00:00</time>
+            <span class="world-clock__date" id="worldClockDate">0000년 00월 00일</span>
+            <div class="time-diff-badge" id="timeDiffBadge">한국과 시차 계산 중...</div>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- FR2: 배터리 0% 전원 꺼짐 블랙 오버레이 -->
+  <div class="power-off-layer" id="powerOffLayer" aria-hidden="true"></div>
+
+  <!-- 토스트 알림 컨테이너 (alert 대치) -->
+  <div class="toast-container" id="toastContainer" aria-live="assertive"></div>
+  <script src="script.js"></script>
+</body>
+</html>
