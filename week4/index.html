@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="일정 관리와 회원가입 기능을 제공하는 반응형 웹 애플리케이션">
+  <title>PlanMate | 일정 관리와 회원가입</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">본문으로 바로가기</a>
+
+  <header class="app-header">
+    <div class="app-header__inner">
+      <a class="brand" href="#" aria-label="PlanMate 홈">
+        <span class="brand__mark" aria-hidden="true">P</span>
+        <span class="brand__text">PlanMate</span>
+      </a>
+      <div class="app-header__actions">
+        <p class="app-header__description">Simple. Focused. Productive.</p>
+        <button class="button button--admin" id="admin-open-button" type="button" aria-haspopup="dialog">
+          관리자
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main" id="main-content">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__content">
+        <p class="hero__eyebrow">FOCUS ON WHAT MATTERS</p>
+        <h1 class="hero__title" id="hero-title">더 적게 보고, 더 많이 해내세요.</h1>
+        <p class="hero__description">
+          일정 관리와 회원가입을 가장 단순하고 명확한 방식으로 경험하세요.
+        </p>
+      </div>
+      <div class="hero__summary" aria-label="서비스 특징">
+        <div class="summary-card">
+          <strong class="summary-card__value" id="todo-count">0</strong>
+          <span class="summary-card__label">등록된 일정</span>
+        </div>
+        <div class="summary-card">
+          <strong class="summary-card__value" id="member-count">0</strong>
+          <span class="summary-card__label">가입 회원</span>
+        </div>
+        <div class="summary-card">
+          <strong class="summary-card__value">100%</strong>
+          <span class="summary-card__label">로컬 저장</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="dashboard">
+      <section class="panel todo" aria-labelledby="todo-title">
+        <div class="panel__header">
+          <div>
+            <p class="panel__eyebrow">TO-DO LIST</p>
+            <h2 class="panel__title" id="todo-title">오늘의 일정</h2>
+          </div>
+          <span class="panel__badge" id="todo-badge">0개</span>
+        </div>
+
+        <form class="todo-form" id="todo-form" novalidate>
+          <div class="form-field">
+            <label class="form-field__label" for="todo-input">새 일정</label>
+            <div class="todo-form__controls">
+              <input
+                class="form-field__input"
+                id="todo-input"
+                name="todo"
+                type="text"
+                maxlength="60"
+                placeholder="예: 2시 발표 준비하기"
+                aria-describedby="todo-help todo-message"
+                autocomplete="off"
+              >
+              <button class="button button--primary" type="submit">
+                <span aria-hidden="true">＋</span>
+                일정 추가
+              </button>
+            </div>
+            <div class="form-field__meta">
+              <p class="form-field__help" id="todo-help">최대 60자까지 입력할 수 있습니다.</p>
+              <span class="form-field__counter" id="todo-counter">0 / 60</span>
+            </div>
+            <p class="form-message" id="todo-message" aria-live="polite"></p>
+          </div>
+        </form>
+
+        <div class="todo__empty" id="todo-empty">
+          <span class="todo__empty-icon" aria-hidden="true">✓</span>
+          <strong>등록된 일정이 없습니다.</strong>
+          <p>위 입력창에서 오늘 할 일을 추가해 보세요.</p>
+        </div>
+
+        <ul class="todo-list" id="todo-list" aria-label="일정 목록"></ul>
+      </section>
+
+      <section class="panel signup" aria-labelledby="signup-title">
+        <div class="panel__header">
+          <div>
+            <p class="panel__eyebrow">SIGN UP</p>
+            <h2 class="panel__title" id="signup-title">회원가입</h2>
+          </div>
+          <span class="panel__badge panel__badge--secure">로컬 저장</span>
+        </div>
+
+        <form class="signup-form" id="signup-form" novalidate>
+          <div class="form-field">
+            <label class="form-field__label" for="user-id">아이디</label>
+            <div class="signup-form__id-row">
+              <input
+                class="form-field__input"
+                id="user-id"
+                name="userId"
+                type="text"
+                minlength="4"
+                maxlength="16"
+                placeholder="영문과 숫자 4~16자"
+                aria-describedby="user-id-help user-id-message"
+                autocomplete="username"
+              >
+              <button class="button button--secondary" id="duplicate-check-button" type="button">중복 확인</button>
+            </div>
+            <p class="form-field__help" id="user-id-help">영문자로 시작하고 영문·숫자만 사용할 수 있습니다.</p>
+            <p class="form-message" id="user-id-message" aria-live="polite"></p>
+          </div>
+
+          <div class="form-field">
+            <label class="form-field__label" for="user-name">이름</label>
+            <input
+              class="form-field__input"
+              id="user-name"
+              name="userName"
+              type="text"
+              maxlength="20"
+              placeholder="이름을 입력하세요"
+              aria-describedby="user-name-message"
+              autocomplete="name"
+            >
+            <p class="form-message" id="user-name-message" aria-live="polite"></p>
+          </div>
+
+          <div class="form-field">
+            <label class="form-field__label" for="password">비밀번호</label>
+            <div class="password-field">
+              <input
+                class="form-field__input form-field__input--password"
+                id="password"
+                name="password"
+                type="password"
+                maxlength="32"
+                placeholder="8자 이상 입력하세요"
+                aria-describedby="password-rules password-message"
+                autocomplete="new-password"
+              >
+              <button class="password-field__toggle" type="button" data-password-toggle="password" aria-label="비밀번호 표시">
+                보기
+              </button>
+            </div>
+            <ul class="password-rules" id="password-rules" aria-label="비밀번호 규칙">
+              <li class="password-rules__item" data-rule="length">8자 이상</li>
+              <li class="password-rules__item" data-rule="letter">영문 포함</li>
+              <li class="password-rules__item" data-rule="number">숫자 포함</li>
+              <li class="password-rules__item" data-rule="special">특수문자 포함</li>
+            </ul>
+            <p class="form-message" id="password-message" aria-live="polite"></p>
+          </div>
+
+          <div class="form-field">
+            <label class="form-field__label" for="password-confirm">비밀번호 확인</label>
+            <div class="password-field">
+              <input
+                class="form-field__input form-field__input--password"
+                id="password-confirm"
+                name="passwordConfirm"
+                type="password"
+                maxlength="32"
+                placeholder="비밀번호를 다시 입력하세요"
+                aria-describedby="password-confirm-message"
+                autocomplete="new-password"
+              >
+              <button class="password-field__toggle" type="button" data-password-toggle="password-confirm" aria-label="비밀번호 확인 표시">
+                보기
+              </button>
+            </div>
+            <p class="form-message" id="password-confirm-message" aria-live="polite"></p>
+          </div>
+
+          <button class="button button--primary button--full" type="submit">회원가입 완료</button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <!-- 관리자 모달 -->
+  <div class="modal" id="admin-modal" role="dialog" aria-modal="true" aria-labelledby="admin-modal-title" hidden>
+    <div class="modal__backdrop" data-admin-close></div>
+    <div class="modal__panel" role="document">
+      <div class="modal__header">
+        <div>
+          <p class="panel__eyebrow">ADMIN</p>
+          <h2 class="modal__title" id="admin-modal-title">관리자</h2>
+        </div>
+        <button class="modal__close" type="button" data-admin-close aria-label="관리자 창 닫기">✕</button>
+      </div>
+
+      <!-- 로그인 단계 -->
+      <div class="admin-login" id="admin-login">
+        <p class="admin-login__desc">관리자 비밀번호를 입력하면 가입 회원 목록을 확인하고 삭제할 수 있습니다.</p>
+        <form class="admin-login__form" id="admin-login-form" novalidate>
+          <div class="form-field">
+            <label class="form-field__label" for="admin-password">관리자 비밀번호</label>
+            <div class="password-field">
+              <input
+                class="form-field__input form-field__input--password"
+                id="admin-password"
+                name="adminPassword"
+                type="password"
+                maxlength="32"
+                placeholder="비밀번호를 입력하세요"
+                aria-describedby="admin-password-message"
+                autocomplete="current-password"
+              >
+              <button class="password-field__toggle" type="button" data-password-toggle="admin-password" aria-label="관리자 비밀번호 표시">
+                보기
+              </button>
+            </div>
+            <p class="form-message" id="admin-password-message" aria-live="polite"></p>
+          </div>
+          <button class="button button--primary button--full" type="submit">확인</button>
+        </form>
+      </div>
+
+      <!-- 회원 목록 단계 -->
+      <div class="admin-panel" id="admin-panel" hidden>
+        <div class="admin-panel__summary">
+          <span class="admin-panel__count" id="admin-member-count">가입 회원 0명</span>
+          <button class="button button--secondary button--sm" id="admin-logout-button" type="button">로그아웃</button>
+        </div>
+
+        <div class="admin-empty" id="admin-empty">
+          <strong>가입된 회원이 없습니다.</strong>
+          <p>회원가입을 통해 회원이 등록되면 이곳에 표시됩니다.</p>
+        </div>
+
+        <ul class="admin-user-list" id="admin-user-list" aria-label="가입 회원 목록"></ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <footer class="app-footer">
+    <p>PlanMate · HTML5, CSS3, JavaScript ES6+</p>
+  </footer>
+</body>
+</html>
